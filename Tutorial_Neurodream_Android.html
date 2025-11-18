@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutorial de Desarrollo Android - Aplicación Neurodream</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 10px;
+            text-align: center;
+        }
+        h2 {
+            color: #34495e;
+            border-left: 4px solid #3498db;
+            padding-left: 15px;
+            margin-top: 30px;
+        }
+        h3 {
+            color: #2c3e50;
+            margin-top: 25px;
+        }
+        h4 {
+            color: #34495e;
+            margin-top: 20px;
+        }
+        .toc {
+            background-color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+        }
+        .toc ul {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        .toc li {
+            margin: 8px 0;
+        }
+        .toc a {
+            text-decoration: none;
+            color: #2c3e50;
+            font-weight: 500;
+        }
+        .toc a:hover {
+            color: #3498db;
+        }
+        pre {
+            background-color: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            overflow-x: auto;
+            border-left: 4px solid #3498db;
+        }
+        code {
+            background-color: #ecf0f1;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e74c3c;
+        }
+        .highlight {
+            background-color: #fff3cd;
+            padding: 15px;
+            border-left: 4px solid #ffc107;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .success {
+            background-color: #d4edda;
+            padding: 15px;
+            border-left: 4px solid #28a745;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .info {
+            background-color: #d1ecf1;
+            padding: 15px;
+            border-left: 4px solid #17a2b8;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        .step {
+            background-color: #f8f9fa;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 4px solid #6c757d;
+        }
+        .concept {
+            background-color: #e8f5e8;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 5px;
+            border-left: 4px solid #28a745;
+        }
+        .warning {
+            background-color: #f8d7da;
+            padding: 15px;
+            border-left: 4px solid #dc3545;
+            margin: 15px 0;
+            border-radius: 0 5px 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 2px solid #ecf0f1;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Tutorial de Desarrollo Android - Aplicación Neurodream</h1>
+        
+        <div class="toc">
+            <h3>Índice</h3>
+            <ul>
+                <li><a href="#introduccion">1. Introducción</a></li>
+                <li><a href="#estructura">2. Estructura del Proyecto</a></li>
+                <li><a href="#tarea1">3. Tarea 1: Eliminar Botones Cancel</a></li>
+                <li><a href="#tarea2">4. Tarea 2: Implementar Validaciones y Avisos</a></li>
+                <li><a href="#conceptos">5. Conceptos de Programación Aplicados</a></li>
+                <li><a href="#practicas">6. Mejores Prácticas</a></li>
+                <li><a href="#conclusion">7. Conclusión</a></li>
+            </ul>
+        </div>
+
+        <h2 id="introduccion">Introducción</h2>
+        <p>Este tutorial documenta el desarrollo de mejoras en la aplicación Android <strong>Neurodream</strong>, una aplicación de autenticación desarrollada en <strong>Kotlin</strong> usando <strong>Jetpack Compose</strong>. A lo largo de este documento, aprenderás:</p>
+        <ul>
+            <li>Cómo modificar interfaces de usuario existentes</li>
+            <li>Implementar validaciones de formularios</li>
+            <li>Crear diálogos de alerta</li>
+            <li>Aplicar mejores prácticas de desarrollo Android</li>
+        </ul>
+
+        <div class="info">
+            <h4>Tecnologías Utilizadas</h4>
+            <ul>
+                <li><strong>Kotlin</strong>: Lenguaje de programación principal</li>
+                <li><strong>Jetpack Compose</strong>: Framework de UI moderna de Android</li>
+                <li><strong>Material Design 3</strong>: Sistema de diseño</li>
+                <li><strong>Navigation Component</strong>: Para navegación entre pantallas</li>
+            </ul>
+        </div>
+
+        <h2 id="estructura">Estructura del Proyecto</h2>
+        <pre><code>app/src/main/java/com/example/neurodream/
+├── MainActivity.kt                 # Actividad principal
+├── navigation/
+│   └── AppNavigation.kt           # Configuración de navegación
+└── ui/
+    ├── screens/
+    │   ├── LoginScreen.kt         # Pantalla de inicio de sesión
+    │   ├── RegisterScreen.kt      # Pantalla de registro
+    │   └── ForgotPasswordScreen.kt # Pantalla de recuperación
+    └── theme/
+        ├── Color.kt               # Definición de colores
+        └── Theme.kt               # Configuración del tema</code></pre>
+
+        <h2 id="tarea1">Tarea 1: Eliminar Botones Cancel</h2>
+        
+        <h3>Problema Identificado</h3>
+        <p>Las pantallas de la aplicación tenían botones "Cancel" que ocupaban espacio innecesario y no aportaban valor al usuario.</p>
+
+        <h3>Análisis del Código Original</h3>
+        <h4>LoginScreen.kt - Código Original</h4>
+        <pre><code>// Botones
+Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.SpaceBetween
+) {
+    // Botón Cancelar
+    OutlinedButton(
+        onClick = { /* TODO: Implementar cancelar */ },
+        modifier = Modifier
+            .weight(0.45f)
+            .height(48.dp),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = TextSecondary
+        ),
+        border = androidx.compose.foundation.BorderStroke(1.dp, BorderLight),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Text(
+            text = "Cancel",
+            fontSize = 16.sp
+        )
+    }
+
+    Spacer(modifier = Modifier.width(16.dp))
+
+    // Botón Acceso
+    OutlinedButton(
+        onClick = onLoginClick,
+        modifier = Modifier
+            .weight(0.45f)
+            .height(48.dp),
+        colors = ButtonDefaults.outlinedButtonColors(
+            contentColor = TextLight
+        ),
+        border = androidx.compose.foundation.BorderStroke(1.dp, AccentBlue),
+        shape = RoundedCornerShape(8.dp)
+    ) {
+        Text(
+            text = "Acceso",
+            fontSize = 16.sp
+        )
+    }
+}</code></pre>
+
+        <h3>Solución Implementada</h3>
+        <h4>Código Mejorado</h4>
+        <pre><code>// Botón Acceso
+OutlinedButton(
+    onClick = onLoginClick,
+    modifier = Modifier
+        .fillMaxWidth()  // Cambio clave: ahora ocupa todo el ancho
+        .height(48.dp),
+    colors = ButtonDefaults.outlinedButtonColors(
+        contentColor = TextLight
+    ),
+    border = androidx.compose.foundation.BorderStroke(1.dp, AccentBlue),
+    shape = RoundedCornerShape(8.dp)
+) {
+    Text(
+        text = "Acceso",
+        fontSize = 16.sp
+    )
+}</code></pre>
+
+        <div class="success">
+            <h4>Cambios Realizados en Cada Pantalla</h4>
+            <ul>
+                <li><strong>LoginScreen.kt</strong>: Eliminado botón "Cancel" y modificado botón "Acceso" para usar <code>fillMaxWidth()</code></li>
+                <li><strong>ForgotPasswordScreen.kt</strong>: Eliminado botón "Cancel" y modificado botón "Enviar" para usar <code>fillMaxWidth()</code></li>
+                <li><strong>RegisterScreen.kt</strong>: Eliminado botón "Cancel" y modificado botón "Crear" para usar <code>fillMaxWidth()</code></li>
+            </ul>
+        </div>
+
+        <h3>Conceptos de Programación Aplicados</h3>
+        
+        <div class="concept">
+            <h4>1. Modificadores en Compose</h4>
+            <pre><code>modifier = Modifier
+    .fillMaxWidth()  // Ocupa todo el ancho disponible
+    .height(48.dp)   // Altura fija</code></pre>
+        </div>
+
+        <div class="concept">
+            <h4>2. Layouts en Compose</h4>
+            <ul>
+                <li><strong>Row</strong>: Disposición horizontal de elementos</li>
+                <li><strong>Column</strong>: Disposición vertical de elementos</li>
+                <li><strong>Box</strong>: Contenedor que permite superposición</li>
+            </ul>
+        </div>
+
+        <div class="concept">
+            <h4>3. Principio DRY (Don't Repeat Yourself)</h4>
+            <p>Identificamos el mismo patrón en tres pantallas y aplicamos la misma solución de manera consistente.</p>
+        </div>
+
+        <h2 id="tarea2">Tarea 2: Implementar Validaciones y Avisos</h2>
+        
+        <h3>Problema Identificado</h3>
+        <p>Los usuarios podían presionar los botones de acción sin completar los campos requeridos, lo que generaba una experiencia de usuario confusa.</p>
+
+        <h3>Análisis del Código Original</h3>
+        <h4>LoginScreen.kt - Sin Validación</h4>
+        <pre><code>@Composable
+fun LoginScreen(
+    onLoginClick: () -> Unit = {},
+    onRegisterClick: () -> Unit = {},
+    onForgotPasswordClick: () -> Unit = {}
+) {
+    var email by remember { mutableStateOf("") }
+    var password by remember { mutableStateOf("") }
+    var passwordVisible by remember { mutableStateOf(false) }
+
+    // Botón Acceso
+    OutlinedButton(
+        onClick = onLoginClick,  // Se ejecutaba sin validar
+        // ... resto del código
+    )
+}</code></pre>
+
+        <h3>Solución Implementada</h3>
+        
+        <div class="step">
+            <h4>1. Agregar Estado para el Diálogo</h4>
+            <pre><code>var showValidationAlert by remember { mutableStateOf(false) }</code></pre>
+            <p><strong>Explicación</strong>: 
+            <ul>
+                <li><code>remember</code>: Mantiene el estado durante recomposiciones</li>
+                <li><code>mutableStateOf(false)</code>: Estado inicial del diálogo (oculto)</li>
+            </ul>
+            </p>
+        </div>
+
+        <div class="step">
+            <h4>2. Crear Función de Validación</h4>
+            <pre><code>// Función para validar los campos
+fun validateFields(): Boolean {
+    return email.isNotBlank() && password.isNotBlank()
+}</code></pre>
+            <p><strong>Explicación</strong>:
+            <ul>
+                <li><code>isNotBlank()</code>: Verifica que el string no esté vacío ni contenga solo espacios</li>
+                <li>Retorna <code>true</code> solo si ambos campos tienen contenido</li>
+            </ul>
+            </p>
+        </div>
+
+        <div class="step">
+            <h4>3. Crear Función de Manejo de Click</h4>
+            <pre><code>// Función para manejar el click del botón de acceso
+fun handleLoginClick() {
+    if (validateFields()) {
+        onLoginClick()  // Ejecuta la acción original
+    } else {
+        showValidationAlert = true  // Muestra el diálogo
+    }
+}</code></pre>
+            <p><strong>Explicación</strong>:
+            <ul>
+                <li><strong>Condicional</strong>: <code>if-else</code> para decidir la acción</li>
+                <li><strong>Validación</strong>: Solo procede si los campos están completos</li>
+                <li><strong>Feedback</strong>: Muestra aviso si faltan datos</li>
+            </ul>
+            </p>
+        </div>
+
+        <div class="step">
+            <h4>4. Modificar el Botón</h4>
+            <pre><code>OutlinedButton(
+    onClick = { handleLoginClick() },  // Usa la nueva función
+    // ... resto del código
+)</code></pre>
+        </div>
+
+        <div class="step">
+            <h4>5. Implementar el Diálogo de Alerta</h4>
+            <pre><code>// Diálogo de validación
+if (showValidationAlert) {
+    AlertDialog(
+        onDismissRequest = { showValidationAlert = false },
+        title = {
+            Text(
+                text = "Datos requeridos",
+                color = TextLight,
+                fontSize = 18.sp,
+                fontWeight = FontWeight.Bold
+            )
+        },
+        text = {
+            Text(
+                text = "Por favor, ingresa tu correo electrónico y contraseña para continuar.",
+                color = TextSecondary,
+                fontSize = 14.sp
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { showValidationAlert = false }
+            ) {
+                Text(
+                    text = "Entendido",
+                    color = AccentBlue,
+                    fontSize = 14.sp
+                )
+            }
+        },
+        containerColor = SurfaceDark,
+        titleContentColor = TextLight,
+        textContentColor = TextSecondary
+    )
+}</code></pre>
+        </div>
+
+        <h3>Implementación en RegisterScreen</h3>
+        
+        <div class="concept">
+            <h4>Validación Más Compleja</h4>
+            <pre><code>// Función para validar los campos
+fun validateFields(): Boolean {
+    return email.isNotBlank() && 
+           password.isNotBlank() && 
+           confirmPassword.isNotBlank() && 
+           password == confirmPassword
+}</code></pre>
+            <p><strong>Explicación</strong>:
+            <ul>
+                <li><strong>Múltiples validaciones</strong>: Verifica 4 condiciones</li>
+                <li><strong>Comparación de contraseñas</strong>: <code>password == confirmPassword</code></li>
+                <li><strong>Operador AND</strong>: Todas las condiciones deben ser verdaderas</li>
+            </ul>
+            </p>
+        </div>
+
+        <h3>Implementación en ForgotPasswordScreen</h3>
+        
+        <div class="concept">
+            <h4>Validación Simple</h4>
+            <pre><code>// Función para validar el campo de email
+fun validateFields(): Boolean {
+    return email.isNotBlank()
+}</code></pre>
+            <p><strong>Explicación</strong>:
+            <ul>
+                <li><strong>Validación mínima</strong>: Solo requiere email</li>
+                <li><strong>Simplicidad</strong>: Una sola condición</li>
+            </ul>
+            </p>
+        </div>
+
+        <h2 id="conceptos">Conceptos de Programación Aplicados</h2>
+
+        <h3>1. Gestión de Estado en Compose</h3>
+        
+        <div class="concept">
+            <h4>Estado Local</h4>
+            <pre><code>var email by remember { mutableStateOf("") }
+var showValidationAlert by remember { mutableStateOf(false) }</code></pre>
+            <p><strong>Conceptos</strong>:
+            <ul>
+                <li><strong>Estado</strong>: Datos que pueden cambiar y afectan la UI</li>
+                <li><strong>remember</strong>: Persiste el estado durante recomposiciones</li>
+                <li><strong>mutableStateOf</strong>: Crea un estado observable</li>
+            </ul>
+            </p>
+        </div>
+
+        <div class="concept">
+            <h4>Recomposición</h4>
+            <pre><code>if (showValidationAlert) {  // Condicional que causa recomposición
+    AlertDialog(...)        // Se muestra/oculta según el estado
+}</code></pre>
+        </div>
+
+        <h3>2. Funciones en Kotlin</h3>
+        
+        <div class="concept">
+            <h4>Funciones Locales</h4>
+            <pre><code>@Composable
+fun LoginScreen() {
+    // Función local dentro del Composable
+    fun validateFields(): Boolean {
+        return email.isNotBlank() && password.isNotBlank()
+    }
+    
+    fun handleLoginClick() {
+        if (validateFields()) {
+            onLoginClick()
+        } else {
+            showValidationAlert = true
+        }
+    }
+}</code></pre>
+            <p><strong>Ventajas</strong>:
+            <ul>
+                <li><strong>Encapsulación</strong>: Solo accesible dentro del Composable</li>
+                <li><strong>Organización</strong>: Código relacionado agrupado</li>
+                <li><strong>Reutilización</strong>: Se puede llamar múltiples veces</li>
+            </ul>
+            </p>
+        </div>
+
+        <h3>3. Validación de Datos</h3>
+        
+        <div class="concept">
+            <h4>Validación Básica</h4>
+            <pre><code>fun validateFields(): Boolean {
+    return email.isNotBlank() && password.isNotBlank()
+}</code></pre>
+        </div>
+
+        <div class="concept">
+            <h4>Validación Avanzada</h4>
+            <pre><code>fun validateFields(): Boolean {
+    return email.isNotBlank() && 
+           password.isNotBlank() && 
+           confirmPassword.isNotBlank() && 
+           password == confirmPassword
+}</code></pre>
+            <p><strong>Patrones de Validación</strong>:
+            <ul>
+                <li><strong>Verificación de campos vacíos</strong>: <code>isNotBlank()</code></li>
+                <li><strong>Comparación de valores</strong>: <code>==</code></li>
+                <li><strong>Múltiples condiciones</strong>: <code>&&</code> (AND lógico)</li>
+            </ul>
+            </p>
+        </div>
+
+        <h3>4. Manejo de Eventos</h3>
+        
+        <div class="concept">
+            <h4>Patrón de Manejo de Clicks</h4>
+            <pre><code>// Antes (sin validación)
+onClick = onLoginClick
+
+// Después (con validación)
+onClick = { handleLoginClick() }</code></pre>
+            <p><strong>Explicación</strong>:
+            <ul>
+                <li><strong>Lambda</strong>: <code>{ }</code> define una función anónima</li>
+                <li><strong>Interceptación</strong>: Captura el evento antes de procesarlo</li>
+                <li><strong>Validación</strong>: Añade lógica antes de la acción original</li>
+            </ul>
+            </p>
+        </div>
+
+        <h3>5. Componentes de UI</h3>
+        
+        <div class="concept">
+            <h4>AlertDialog</h4>
+            <pre><code>AlertDialog(
+    onDismissRequest = { showValidationAlert = false },
+    title = { /* Título del diálogo */ },
+    text = { /* Mensaje del diálogo */ },
+    confirmButton = { /* Botón de acción */ }
+)</code></pre>
+            <p><strong>Propiedades</strong>:
+            <ul>
+                <li><strong>onDismissRequest</strong>: Se ejecuta al cerrar el diálogo</li>
+                <li><strong>title</strong>: Título del diálogo</li>
+                <li><strong>text</strong>: Mensaje principal</li>
+                <li><strong>confirmButton</strong>: Botón de confirmación</li>
+            </ul>
+            </p>
+        </div>
+
+        <h2 id="practicas">Mejores Prácticas Aplicadas</h2>
+
+        <div class="success">
+            <h3>1. Separación de Responsabilidades</h3>
+            <pre><code>// Validación separada de la lógica de UI
+fun validateFields(): Boolean { ... }
+
+// Manejo de eventos separado de la validación
+fun handleLoginClick() { ... }</code></pre>
+        </div>
+
+        <div class="success">
+            <h3>2. Nombres Descriptivos</h3>
+            <pre><code>var showValidationAlert by remember { mutableStateOf(false) }
+fun validateFields(): Boolean { ... }
+fun handleLoginClick() { ... }</code></pre>
+        </div>
+
+        <div class="success">
+            <h3>3. Consistencia en el Diseño</h3>
+            <pre><code>// Colores consistentes en todos los diálogos
+containerColor = SurfaceDark,
+titleContentColor = TextLight,
+textContentColor = TextSecondary</code></pre>
+        </div>
+
+        <div class="success">
+            <h3>4. Manejo de Errores Amigable</h3>
+            <pre><code>text = "Por favor, ingresa tu correo electrónico y contraseña para continuar."</code></pre>
+        </div>
+
+        <div class="success">
+            <h3>5. Código Reutilizable</h3>
+            <ul>
+                <li>Patrón aplicado consistentemente en las 3 pantallas</li>
+                <li>Funciones modulares y reutilizables</li>
+                <li>Estilos consistentes</li>
+            </ul>
+        </div>
+
+        <h2>Flujo de Trabajo de Desarrollo</h2>
+
+        <div class="step">
+            <h3>1. Análisis del Problema</h3>
+            <ul>
+                <li>Identificar qué necesita ser cambiado</li>
+                <li>Entender el código existente</li>
+                <li>Planificar la solución</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>2. Búsqueda en el Código</h3>
+            <pre><code>// Herramientas utilizadas:
+codebase_search()  // Búsqueda semántica
+grep()            // Búsqueda de texto exacto
+read_file()       // Lectura de archivos</code></pre>
+        </div>
+
+        <div class="step">
+            <h3>3. Planificación de Tareas</h3>
+            <pre><code>todo_write()  // Gestión de tareas</code></pre>
+        </div>
+
+        <div class="step">
+            <h3>4. Implementación Incremental</h3>
+            <ul>
+                <li>Un archivo a la vez</li>
+                <li>Verificación de errores después de cada cambio</li>
+                <li>Pruebas de funcionalidad</li>
+            </ul>
+        </div>
+
+        <div class="step">
+            <h3>5. Validación</h3>
+            <pre><code>read_lints()  // Verificación de errores de código</code></pre>
+        </div>
+
+        <h2 id="conclusion">Conclusión</h2>
+
+        <h3>Lo que Aprendiste</h3>
+        <div class="highlight">
+            <ol>
+                <li><strong>Modificación de UI</strong>: Cómo eliminar elementos innecesarios y mejorar el diseño</li>
+                <li><strong>Validación de Formularios</strong>: Implementar verificaciones antes de procesar datos</li>
+                <li><strong>Gestión de Estado</strong>: Usar <code>remember</code> y <code>mutableStateOf</code> para manejar estado local</li>
+                <li><strong>Diálogos de Alerta</strong>: Crear interfaces de usuario informativas</li>
+                <li><strong>Mejores Prácticas</strong>: Código limpio, nombres descriptivos, separación de responsabilidades</li>
+            </ol>
+        </div>
+
+        <h3>Habilidades Desarrolladas</h3>
+        <ul>
+            <li><strong>Análisis de código</strong>: Identificar patrones y problemas</li>
+            <li><strong>Planificación</strong>: Dividir tareas complejas en pasos manejables</li>
+            <li><strong>Implementación</strong>: Escribir código funcional y mantenible</li>
+            <li><strong>Validación</strong>: Verificar que los cambios funcionen correctamente</li>
+        </ul>
+
+        <h3>Próximos Pasos Sugeridos</h3>
+        <div class="info">
+            <ol>
+                <li><strong>Validación Avanzada</strong>: Agregar validación de formato de email</li>
+                <li><strong>Animaciones</strong>: Implementar transiciones suaves</li>
+                <li><strong>Persistencia</strong>: Guardar datos del usuario</li>
+                <li><strong>Testing</strong>: Escribir pruebas unitarias</li>
+                <li><strong>Accesibilidad</strong>: Mejorar la experiencia para usuarios con discapacidades</li>
+            </ol>
+        </div>
+
+        <h3>Recursos Adicionales</h3>
+        <ul>
+            <li><a href="https://developer.android.com/jetpack/compose">Documentación oficial de Jetpack Compose</a></li>
+            <li><a href="https://m3.material.io/">Material Design 3</a></li>
+            <li><a href="https://kotlinlang.org/docs/">Kotlin Documentation</a></li>
+            <li><a href="https://developer.android.com/guide">Android Developer Guides</a></li>
+        </ul>
+
+        <div class="footer">
+            <p><em>Este tutorial fue creado como parte del desarrollo de la aplicación Neurodream, demostrando las mejores prácticas de desarrollo Android con Jetpack Compose.</em></p>
+        </div>
+    </div>
+</body>
+</html>

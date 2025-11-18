@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neurodream - Resumen de la Aplicación</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: #4a5568;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .header .subtitle {
+            font-size: 1.2em;
+            color: #718096;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            margin: 5px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        }
+
+        .section h2 {
+            color: #2d3748;
+            font-size: 1.8em;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section h3 {
+            color: #4a5568;
+            font-size: 1.3em;
+            margin: 20px 0 10px 0;
+            border-left: 4px solid #667eea;
+            padding-left: 15px;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1f));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            border-radius: 12px;
+            padding: 20px;
+            border: 2px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: #667eea;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .feature-card h4 {
+            color: #2d3748;
+            font-size: 1.2em;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .feature-list li:last-child {
+            border-bottom: none;
+        }
+
+        .feature-list li::before {
+            content: "✅";
+            font-size: 1.2em;
+        }
+
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .tech-item {
+            background: linear-gradient(45deg, #4299e1, #3182ce);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 500;
+        }
+
+        .status-indicator {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            margin-right: 8px;
+        }
+
+        .status-working { background-color: #48bb78; }
+        .status-pending { background-color: #ed8936; }
+        .status-completed { background-color: #4299e1; }
+
+        .architecture-diagram {
+            background: #f7fafc;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border: 2px solid #e2e8f0;
+        }
+
+        .flow-step {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 4px solid #667eea;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .flow-step::before {
+            content: counter(step-counter);
+            counter-increment: step-counter;
+            background: #667eea;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .architecture-diagram {
+            counter-reset: step-counter;
+        }
+
+        .icon {
+            font-size: 1.5em;
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, #a8edea 0%, #fed6e3 100%);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .code-block {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 15px;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 10px 0;
+            overflow-x: auto;
+        }
+
+        .footer {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .header h1 {
+                font-size: 2em;
+            }
+            
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🧠 Neurodream</h1>
+            <p class="subtitle">Aplicación de Seguimiento y Análisis del Sueño para Estudiantes</p>
+            <div>
+                <span class="badge">Android</span>
+                <span class="badge">Kotlin</span>
+                <span class="badge">Jetpack Compose</span>
+                <span class="badge">Firebase</span>
+            </div>
+        </div>
+
+        <!-- Resumen Ejecutivo -->
+        <div class="section">
+            <h2><span class="icon">📋</span> Resumen Ejecutivo</h2>
+            <p><strong>Neurodream</strong> es una aplicación móvil desarrollada en Android que ayuda a los estudiantes universitarios a mejorar sus hábitos de sueño mediante el seguimiento, análisis y recomendaciones personalizadas. La aplicación utiliza tecnologías modernas como Jetpack Compose y Firebase para ofrecer una experiencia de usuario fluida y datos sincronizados en la nube.</p>
+            
+            <div class="tech-stack">
+                <span class="tech-item">Kotlin</span>
+                <span class="tech-item">Jetpack Compose</span>
+                <span class="tech-item">Firebase Auth</span>
+                <span class="tech-item">Firestore</span>
+                <span class="tech-item">MVVM Architecture</span>
+                <span class="tech-item">Material Design 3</span>
+            </div>
+        </div>
+
+        <!-- Funcionalidades Principales -->
+        <div class="section">
+            <h2><span class="icon">🚀</span> Funcionalidades Implementadas</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="icon">🔐</span> Autenticación Completa</h4>
+                    <ul class="feature-list">
+                        <li>Registro de usuarios con email y contraseña</li>
+                        <li>Inicio de sesión seguro</li>
+                        <li>Recuperación de contraseña por email</li>
+                        <li>Autenticación con Google (preparado)</li>
+                        <li>Persistencia de sesión</li>
+                        <li>Validación de formularios en tiempo real</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📊</span> Dashboard Inteligente</h4>
+                    <ul class="feature-list">
+                        <li>Estadísticas de sueño en tiempo real</li>
+                        <li>Métricas de calidad del sueño</li>
+                        <li>Objetivos personalizados (8 horas)</li>
+                        <li>Progreso visual con indicadores</li>
+                        <li>Recomendaciones automáticas</li>
+                        <li>Selector de períodos (semana/mes/año)</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📝</span> Cuestionario Inicial</h4>
+                    <ul class="feature-list">
+                        <li>5 bloques temáticos organizados</li>
+                        <li>Datos contextuales del estudiante</li>
+                        <li>Hábitos actuales de sueño</li>
+                        <li>Actividad física y estilo de vida</li>
+                        <li>Calidad percibida del sueño</li>
+                        <li>Validación progresiva por bloques</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">🎯</span> Recomendaciones IA</h4>
+                    <ul class="feature-list">
+                        <li>Análisis personalizado de patrones</li>
+                        <li>Sugerencias basadas en datos</li>
+                        <li>Priorización por importancia</li>
+                        <li>Sistema de marcado como leído</li>
+                        <li>Eliminación de recomendaciones</li>
+                        <li>Actualización dinámica</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📱</span> Interfaz Moderna</h4>
+                    <ul class="feature-list">
+                        <li>Material Design 3</li>
+                        <li>Tema oscuro optimizado</li>
+                        <li>Componentes reutilizables</li>
+                        <li>Animaciones fluidas</li>
+                        <li>Responsive design</li>
+                        <li>Estados de carga y error</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">☁️</span> Sincronización Cloud</h4>
+                    <ul class="feature-list">
+                        <li>Datos seguros en Firebase</li>
+                        <li>Sincronización automática</li>
+                        <li>Backup de información</li>
+                        <li>Acceso multi-dispositivo</li>
+                        <li>Reglas de seguridad implementadas</li>
+                        <li>Manejo de errores de red</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Arquitectura -->
+        <div class="section">
+            <h2><span class="icon">🏗️</span> Arquitectura de la Aplicación</h2>
+            
+            <div class="architecture-diagram">
+                <h3>Patrón MVVM Implementado</h3>
+                <div class="flow-step">
+                    <strong>UI Layer (Compose)</strong> - Pantallas y componentes con Jetpack Compose
+                </div>
+                <div class="flow-step">
+                    <strong>ViewModel Layer</strong> - Lógica de presentación y manejo de estado
+                </div>
+                <div class="flow-step">
+                    <strong>Repository Layer</strong> - Abstracción de fuentes de datos
+                </div>
+                <div class="flow-step">
+                    <strong>Firebase Services</strong> - Autenticación y base de datos en la nube
+                </div>
+            </div>
+
+            <h3>Componentes Principales</h3>
+            <ul class="feature-list">
+                <li><strong>AuthViewModel</strong> - Manejo de autenticación y estados de usuario</li>
+                <li><strong>DashboardViewModel</strong> - Lógica del dashboard y estadísticas</li>
+                <li><strong>QuestionnaireViewModel</strong> - Gestión del cuestionario inicial</li>
+                <li><strong>AuthRepository</strong> - Operaciones de autenticación</li>
+                <li><strong>QuestionnaireRepository</strong> - Gestión de datos del cuestionario</li>
+                <li><strong>RecommendationRepository</strong> - Sistema de recomendaciones</li>
+            </ul>
+        </div>
+
+        <!-- Pantallas Implementadas -->
+        <div class="section">
+            <h2><span class="icon">📱</span> Pantallas de la Aplicación</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Pantalla de Login</h4>
+                    <ul class="feature-list">
+                        <li>Formulario de email y contraseña</li>
+                        <li>Validación en tiempo real</li>
+                        <li>Enlaces a registro y recuperación</li>
+                        <li>Estados de carga</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Pantalla de Registro</h4>
+                    <ul class="feature-list">
+                        <li>Formulario completo de registro</li>
+                        <li>Confirmación de contraseña</li>
+                        <li>Validaciones robustas</li>
+                        <li>Integración con Firebase Auth</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Dashboard Principal</h4>
+                    <ul class="feature-list">
+                        <li>Estadísticas de sueño</li>
+                        <li>Tarjetas de métricas</li>
+                        <li>Menú de usuario</li>
+                        <li>Navegación fluida</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Cuestionario Inicial</h4>
+                    <ul class="feature-list">
+                        <li>5 bloques organizados</li>
+                        <li>Progreso visual</li>
+                        <li>Navegación entre bloques</li>
+                        <li>Validación por sección</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Recuperación de Contraseña</h4>
+                    <ul class="feature-list">
+                        <li>Envió de email de recuperación</li>
+                        <li>Confirmación de envío</li>
+                        <li>Manejo de errores</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-pending"></span>Pantalla de Perfil</h4>
+                    <ul class="feature-list">
+                        <li>Información del usuario</li>
+                        <li>Configuración de cuenta</li>
+                        <li>Preferencias de notificación</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modelos de Datos -->
+        <div class="section">
+            <h2><span class="icon">🗃️</span> Modelos de Datos</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="icon">👤</span> User</h4>
+                    <div class="code-block">
+id: String<br>
+email: String<br>
+name: String<br>
+profileImageUrl: String?<br>
+createdAt: Long<br>
+lastLoginAt: Long
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📋</span> Questionnaire</h4>
+                    <div class="code-block">
+age: Int<br>
+career: String<br>
+subjectsPerWeek: Int<br>
+averageSleepHours: Double<br>
+bedtime: String<br>
+wakeTime: String<br>
+sleepQuality: Int<br>
+activitiesBeforeBed: List&lt;String&gt;
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📊</span> SleepStatistics</h4>
+                    <div class="code-block">
+averageSleepHours: Double<br>
+averageSleepQuality: Double<br>
+totalRecords: Int<br>
+consistencyScore: Double<br>
+period: String<br>
+recommendationsCount: Int
+                    </div>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">💡</span> Recommendation</h4>
+                    <div class="code-block">
+type: RecommendationType<br>
+title: String<br>
+description: String<br>
+priority: Int<br>
+isRead: Boolean<br>
+createdAt: Long
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Estado del Desarrollo -->
+        <div class="section">
+            <h2><span class="icon">📈</span> Estado del Desarrollo</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-completed"></span>Completado (90%)</h4>
+                    <ul class="feature-list">
+                        <li>Sistema de autenticación completo</li>
+                        <li>Base de datos Firebase configurada</li>
+                        <li>UI/UX con Material Design 3</li>
+                        <li>Cuestionario inicial funcional</li>
+                        <li>Dashboard con estadísticas</li>
+                        <li>Arquitectura MVVM implementada</li>
+                        <li>Sistema de recomendaciones</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="status-indicator status-pending"></span>En Desarrollo (10%)</h4>
+                    <ul class="feature-list">
+                        <li>Registro diario de sueño</li>
+                        <li>Notificaciones push</li>
+                        <li>Análisis avanzado de patrones</li>
+                        <li>Exportación de datos</li>
+                        <li>Configuración de perfil</li>
+                        <li>Integración con wearables</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Características Técnicas -->
+        <div class="section">
+            <h2><span class="icon">⚙️</span> Características Técnicas</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="icon">🔧</span> Tecnologías Frontend</h4>
+                    <ul class="feature-list">
+                        <li><strong>Kotlin</strong> - Lenguaje principal</li>
+                        <li><strong>Jetpack Compose</strong> - UI declarativa</li>
+                        <li><strong>Material Design 3</strong> - Sistema de diseño</li>
+                        <li><strong>Navigation Compose</strong> - Navegación</li>
+                        <li><strong>StateFlow</strong> - Manejo de estado</li>
+                        <li><strong>ViewModel</strong> - Lógica de presentación</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">☁️</span> Backend y Servicios</h4>
+                    <ul class="feature-list">
+                        <li><strong>Firebase Authentication</strong> - Autenticación</li>
+                        <li><strong>Firestore</strong> - Base de datos NoSQL</li>
+                        <li><strong>Firebase Storage</strong> - Almacenamiento</li>
+                        <li><strong>Cloud Functions</strong> - Lógica del servidor</li>
+                        <li><strong>Firebase Analytics</strong> - Métricas</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">🏗️</span> Arquitectura y Patrones</h4>
+                    <ul class="feature-list">
+                        <li><strong>MVVM</strong> - Patrón arquitectónico</li>
+                        <li><strong>Repository Pattern</strong> - Abstracción de datos</li>
+                        <li><strong>StateFlow</strong> - Flujo de datos reactivo</li>
+                        <li><strong>Clean Architecture</strong> - Separación de capas</li>
+                        <li><strong>Dependency Injection</strong> - Gestión de dependencias</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">📱</span> Características de UX</h4>
+                    <ul class="feature-list">
+                        <li><strong>Tema oscuro</strong> - Optimizado para la noche</li>
+                        <li><strong>Animaciones fluidas</strong> - Transiciones suaves</li>
+                        <li><strong>Estados de carga</strong> - Feedback visual</li>
+                        <li><strong>Validación en tiempo real</strong> - UX mejorada</li>
+                        <li><strong>Responsive design</strong> - Adaptable</li>
+                        <li><strong>Accesibilidad</strong> - Inclusivo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Próximas Funcionalidades -->
+        <div class="section">
+            <h2><span class="icon">🔮</span> Roadmap Futuro</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h4><span class="icon">📊</span> Análisis Avanzado</h4>
+                    <ul class="feature-list">
+                        <li>Machine Learning para patrones</li>
+                        <li>Predicciones de calidad del sueño</li>
+                        <li>Análisis de correlaciones</li>
+                        <li>Reportes personalizados</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">🔔</span> Notificaciones Inteligentes</h4>
+                    <ul class="feature-list">
+                        <li>Recordatorios de sueño</li>
+                        <li>Alertas de hábitos</li>
+                        <li>Notificaciones contextuales</li>
+                        <li>Configuración personalizada</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">⌚</span> Integración con Wearables</h4>
+                    <ul class="feature-list">
+                        <li>Datos de frecuencia cardíaca</li>
+                        <li>Movimiento durante el sueño</li>
+                        <li>Sincronización automática</li>
+                        <li>Análisis de fases del sueño</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h4><span class="icon">👥</span> Funciones Sociales</h4>
+                    <ul class="feature-list">
+                        <li>Comparación con otros estudiantes</li>
+                        <li>Retos de sueño</li>
+                        <li>Compartir logros</li>
+                        <li>Comunidad de usuarios</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <h3>🧠 Neurodream</h3>
+            <p>Transformando la calidad del sueño de los estudiantes universitarios mediante tecnología inteligente</p>
+            <p><strong>Estado:</strong> <span class="highlight">Desarrollo Activo</span> | <strong>Versión:</strong> <span class="highlight">1.0.0-beta</span></p>
+            <p style="margin-top: 20px; color: #718096; font-size: 0.9em;">
+                Desarrollado con ❤️ para mejorar la vida estudiantil
+            </p>
+        </div>
+    </div>
+</body>
+</html>
